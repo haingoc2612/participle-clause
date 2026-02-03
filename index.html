@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ms HAI - Participle Phrases Test</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --primary: #8854C0;
+            --secondary: #00C9A7;
+            --success: #00D26A;
+            --error: #FF4757;
+            --bg: #f0f7ff;
+            --card-shadow: 0 8px 0 #e0e0e0;
+            --btn-shadow: 0 5px 0 #00A388;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--bg);
+            background-image: radial-gradient(#d1dcf5 2px, transparent 2px);
+            background-size: 30px 30px;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .creator-tag {
+            font-size: 1.1rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding-bottom: 100px;
+        }
+
+        .section-title {
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 15px;
+            display: inline-block;
+            margin: 20px 0;
+            font-weight: 800;
+            box-shadow: 0 4px 0 #6a3da1;
+        }
+
+        .card {
+            background: white;
+            border-radius: 25px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            border: 2px solid #eee;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        /* Multiple Choice Styles */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .options-grid { grid-template-columns: 1fr; }
+        }
+
+        .option-btn {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 18px;
+            padding: 15px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 0 #e0e0e0;
+            text-align: left;
+        }
+
+        .option-btn:hover {
+            transform: translateY(-2px);
+            background-color: #f9f9f9;
+        }
+
+        .option-btn.selected {
+            border-color: var(--primary);
+            background-color: #f3ebff;
+            box-shadow: 0 4px 0 #7042a3;
+        }
+
+        .option-btn.correct {
+            background-color: var(--success) !important;
+            color: white;
+            border-color: #00b35a;
+            box-shadow: 0 4px 0 #008f47;
+        }
+
+        .option-btn.wrong {
+            background-color: var(--error) !important;
+            color: white;
+            border-color: #e63e4d;
+            box-shadow: 0 4px 0 #c22d3a;
+        }
+
+        /* Input Styles */
+        .input-box {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            font-family: inherit;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            outline: none;
+        }
+
+        .input-box:focus { border-color: var(--primary); }
+
+        /* Logic Buttons */
+        .action-area {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 15px;
+        }
+
+        .check-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: var(--btn-shadow);
+            transition: all 0.1s;
+        }
+
+        .check-btn:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        /* Explanation Styles */
+        .explanation {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #fdf2ff;
+            border-left: 6px solid var(--primary);
+            border-radius: 15px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .shake { animation: shake 0.4s; }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* Sticky Footer */
+        .sticky-footer {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background: white;
+            padding: 15px;
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .submit-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 60px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #6c429c;
+        }
+
+        .submit-btn:active { transform: translateY(4px); box-shadow: none; }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            justify-content: center; align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            max-width: 400px;
+        }
+
+        .score-circle {
+            width: 120px; height: 120px;
+            border-radius: 50%;
+            background: var(--secondary);
+            color: white;
+            display: flex;
+            align-items: center; justify-content: center;
+            font-size: 2rem; font-weight: 800;
+            margin: 0 auto 20px;
+        }
+
+        .glossary-table {
+            width: 100%; border-collapse: collapse; margin-top: 15px;
+            border-radius: 10px; overflow: hidden;
+        }
+        .glossary-table th { background: var(--primary); color: white; padding: 10px; }
+        .glossary-table td { padding: 10px; border-bottom: 1px solid #eee; background: #fff; text-align: center; }
+
+        u { text-decoration: underline; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="creator-tag">Giáo viên tạo: Ms HAI</div>
+    <h1>PARTICIPLE PHRASES CHALLENGE</h1>
+</header>
+
+<div class="container" id="quiz-container">
+    </div>
+
+<div class="sticky-footer">
+    <button class="submit-btn" onclick="showResults()">NỘP BÀI</button>
+</div>
+
+<div id="resultModal" class="modal">
+    <div class="modal-content">
+        <div class="score-circle" id="scoreValue">0/16</div>
+        <h2 id="resultTitle">Tuyệt vời!</h2>
+        <p id="resultMsg"></p>
+        <button class="check-btn" onclick="closeModal()">Xem lại lỗi sai</button>
+    </div>
+</div>
+
+<audio id="sound-correct" src="https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3"></audio>
+<audio id="sound-wrong" src="https://assets.mixkit.co/active_storage/sfx/2100/2100-preview.mp3"></audio>
+
+<script>
+const quizData = [
+    {
+        type: 'mc',
+        question: 'Câu 1: __________ the homework, he went to bed.',
+        options: ['Finish', 'Finished', 'Having finished', 'To finish'],
+        correct: 2,
+        explanation: {
+            trans: 'Sau khi làm xong bài tập, anh ấy đi ngủ.',
+            opt: ['Finish (v): Kết thúc (nguyên mẫu)', 'Finished (v-ed): Đã kết thúc', 'Having finished (Perfect Participle): Sau khi đã hoàn thành', 'To finish (to-v): Để kết thúc'],
+            whyCorrect: 'Dùng **Perfect Participle (Having + V3/ed)** để nhấn mạnh một hành động đã hoàn tất trước khi hành động khác xảy ra. Ở đây, việc làm xong bài tập diễn ra trước việc đi ngủ.',
+            whyWrong: 'A sai vì động từ nguyên mẫu không đứng đầu câu làm chủ từ rút gọn. B thường dùng cho bị động. D chỉ mục đích (vô lý).'
+        }
+    },
+    {
+        type: 'mc',
+        question: 'Câu 2: The girl __________ next to me is my best friend.',
+        options: ['sat', 'sitting', 'having sat', 'sits'],
+        correct: 1,
+        explanation: {
+            trans: 'Cô gái đang ngồi cạnh tôi là bạn thân của tôi.',
+            opt: ['sat: đã ngồi (V2)', 'sitting: đang ngồi (V-ing)', 'having sat: sau khi đã ngồi', 'sits: ngồi (V-s)'],
+            whyCorrect: 'Đây là mệnh đề quan hệ rút gọn dạng chủ động. "The girl who is sitting" được viết lại thành "The girl sitting".',
+            whyWrong: 'A và D là động từ đã chia, không thể đứng sau danh từ làm bổ ngữ khi đã có động từ chính là "is". C không hợp lý về ngữ cảnh thời gian.'
+        }
+    },
+    {
+        type: 'mc',
+        question: 'Câu 3: __________ by the teacher, the student felt very embarrassed.',
+        options: ['Scolding', 'Scolded', 'Having scolded', 'Scold'],
+        correct: 1,
+        explanation: {
+            trans: 'Bị giáo viên la mắng, bạn học sinh cảm thấy rất xấu hổ.',
+            opt: ['Scolding: Đang la mắng (chủ động)', 'Scolded: Bị la mắng (bị động)', 'Having scolded: Sau khi đã la mắng', 'Scold: La mắng'],
+            whyCorrect: 'Rút gọn mệnh đề trạng ngữ dạng bị động (Because he was scolded...). Dùng **Past Participle (V3/ed)**.',
+            whyWrong: 'A và C mang nghĩa chủ động (Học sinh đi mắng giáo viên), không phù hợp nghĩa câu.'
+        }
+    },
+    {
+        type: 'mc',
+        question: 'Câu 4: After __________ video games for 3 hours, I felt dizzy.',
+        options: ['play', 'played', 'playing', 'to play'],
+        correct: 2,
+        explanation: {
+            trans: 'Sau khi chơi điện tử suốt 3 tiếng, tôi cảm thấy chóng mặt.',
+            opt: ['play (v)', 'played (v-ed)', 'playing (v-ing)', 'to play (to-v)'],
+            whyCorrect: 'Sau giới từ "After" ta dùng danh động từ (Gerund/V-ing).',
+            whyWrong: 'A, B, D không đi sau giới từ "After" trong cấu trúc này.'
+        }
+    },
+    {
+        type: 'mc',
+        question: 'Câu 5: __________ the film before, I didn\'t want to see it again.',
+        options: ['Having seen', 'Seen', 'Saw', 'To see'],
+        correct: 0,
+        explanation: {
+            trans: 'Vì đã xem bộ phim này trước đó, tôi không muốn xem lại nữa.',
+            opt: ['Having seen: Sau khi đã xem (hoàn thành)', 'Seen: Bị thấy (bị động)', 'Saw: Đã thấy (V2)', 'To see: Để thấy'],
+            whyCorrect: 'Dùng **Perfect Participle** để chỉ lý do xảy ra trước một hành động khác ở quá khứ.',
+            whyWrong: 'B mang nghĩa bị động. C và D không dùng rút gọn mệnh đề chỉ nguyên nhân ở đầu câu.'
+        }
+    },
+    {
+        type: 'mc',
+        question: 'Câu 6: The car __________ in Japan is very reliable.',
+        options: ['making', 'made', 'having made', 'makes'],
+        correct: 1,
+        explanation: {
+            trans: 'Chiếc xe hơi được sản xuất tại Nhật Bản thì rất đáng tin cậy.',
+            opt: ['making: đang làm (chủ động)', 'made: được làm (bị động)', 'having made: sau khi đã làm', 'makes: làm (V-s)'],
+            whyCorrect: 'Rút gọn mệnh đề quan hệ dạng bị động (The car which was made...). Dùng V3/ed.',
+            whyWrong: 'A mang nghĩa chiếc xe tự sản xuất (vô lý). D là động từ đã chia.'
+        }
+    },
+    {
+        type: 'mc',
+        question: 'Câu 7: __________ for the bus, I realized I had forgotten my wallet.',
+        options: ['Wait', 'Waited', 'Waiting', 'To wait'],
+        correct: 2,
+        explanation: {
+            trans: 'Trong khi đang đợi xe buýt, tôi nhận ra mình đã quên ví.',
+            opt: ['Wait (v)', 'Waited (v-ed)', 'Waiting (v-ing)', 'To wait (to-v)'],
+            whyCorrect: 'Rút gọn mệnh đề trạng ngữ chỉ thời gian khi hai hành động xảy ra cùng lúc (While I was waiting...).',
+            whyWrong: 'A, B, D sai cấu trúc rút gọn mệnh đề trạng ngữ chủ động.'
+        }
+    },
+    {
+        type: 'mc',
+        question: 'Câu 8: __________ quite tired, she decided to take a short nap.',
+        options: ['Be', 'Been', 'Being', 'Having be'],
+        correct: 2,
+        explanation: {
+            trans: 'Vì khá mệt, cô ấy quyết định ngủ trưa một lát.',
+            opt: ['Be', 'Been', 'Being', 'Having be'],
+            whyCorrect: 'Dùng **Present Participle (V-ing)** để thay thế mệnh đề chỉ nguyên nhân (Because she was tired...).',
+            whyWrong: 'Các đáp án còn lại không đúng dạng phân từ hiện tại của động từ To be.'
+        }
+    }
+];
+
+const writeData = [
+    {
+        id: 9,
+        question: 'Câu 9: Because he was a doctor, he knew exactly what to do.',
+        hint: 'Sử dụng Present Participle',
+        correct: 'Being a doctor, he knew exactly what to do.',
+        explanation: {
+            trans: 'Vì là một bác sĩ, anh ấy biết chính xác cần phải làm gì.',
+            analysis: 'Mệnh đề "Because he was a doctor" có cùng chủ ngữ với mệnh đề sau. Ta rút gọn động từ "was" thành "Being".',
+            wrong: 'Lưu ý không giữ lại liên từ "Because" khi đã dùng cụm phân từ.'
+        }
+    },
+    {
+        id: 10,
+        question: 'Câu 10: After he had bought the tickets, he went into the cinema.',
+        hint: 'Sử dụng Perfect Participle',
+        correct: 'Having bought the tickets, he went into the cinema.',
+        explanation: {
+            trans: 'Sau khi đã mua vé, anh ấy đi vào rạp chiếu phim.',
+            analysis: 'Hành động mua vé diễn ra trước. Dùng **Having + V3/ed** (Having bought) để nhấn mạnh trình tự.',
+            wrong: 'Không dùng "After buying" nếu đề bài yêu cầu Perfect Participle.'
+        }
+    },
+    {
+        id: 11,
+        question: 'Câu 11: The book which was written by Jack London is very interesting.',
+        hint: 'Sử dụng Past Participle',
+        correct: 'The book written by Jack London is very interesting.',
+        explanation: {
+            trans: 'Cuốn sách được viết bởi Jack London rất thú vị.',
+            analysis: 'Rút gọn mệnh đề quan hệ bị động "which was written" thành "written".',
+            wrong: 'Tránh viết "The book writing..." vì sách không thể tự viết.'
+        }
+    },
+    {
+        id: 12,
+        question: 'Câu 12: While I was walking down the street, I met an old friend.',
+        hint: 'Sử dụng Present Participle',
+        correct: 'Walking down the street, I met an old friend.',
+        explanation: {
+            trans: 'Đang đi bộ trên phố, tôi gặp một người bạn cũ.',
+            analysis: 'Rút gọn mệnh đề thời gian "While I was walking" thành "Walking".',
+            wrong: 'Chủ ngữ hai vế phải giống nhau mới rút gọn được (đều là I).'
+        }
+    },
+    {
+        id: 13,
+        question: 'Câu 13: Because she had lost her key, she couldn\'t get into the house.',
+        hint: 'Sử dụng Perfect Participle',
+        correct: 'Having lost her key, she couldn\'t get into the house.',
+        explanation: {
+            trans: 'Vì đã làm mất chìa khóa, cô ấy không thể vào nhà.',
+            analysis: 'Việc mất chìa khóa xảy ra trước và là nguyên nhân. Dùng "Having lost".'
+        }
+    }
+];
+
+const fillData = [
+    {
+        id: 14,
+        question: 'Câu 14: (Feel) __________ hungry, I decided to cook some noodles.',
+        correct: 'Feeling',
+        explanation: {
+            trans: 'Cảm thấy đói, tôi quyết định nấu mì.',
+            analysis: 'Chủ ngữ "I" tự cảm thấy đói (chủ động) -> Dùng V-ing (Feeling).'
+        }
+    },
+    {
+        id: 15,
+        question: 'Câu 15: The paintings (show) __________ in the gallery were painted by local artists.',
+        correct: 'shown',
+        explanation: {
+            trans: 'Những bức tranh được trưng bày trong phòng triển lãm được vẽ bởi các họa sĩ địa phương.',
+            analysis: 'Bức tranh "được trưng bày" (bị động) -> Dùng V3 của show là "shown".'
+        }
+    },
+    {
+        id: 16,
+        question: 'Câu 16: (Not/know) __________ the answer, he remained silent.',
+        correct: 'Not knowing',
+        explanation: {
+            trans: 'Vì không biết câu trả lời, anh ấy im lặng.',
+            analysis: 'Dạng phủ định của phân từ: **Not + V-ing/V3**. Ở đây là chủ động nên dùng "Not knowing".'
+        }
+    }
+];
+
+function renderQuiz() {
+    const container = document.getElementById('quiz-container');
+    
+    // I. MC
+    container.innerHTML += `<div class="section-title">I. Multiple Choice</div>`;
+    quizData.forEach((item, index) => {
+        let optionsHtml = item.options.map((opt, i) => `
+            <button class="option-btn" onclick="selectMC(${index}, ${i}, this)">${opt}</button>
+        `).join('');
+        
+        container.innerHTML += `
+            <div class="card" id="mc-${index}">
+                <span class="question-text">${item.question}</span>
+                <div class="options-grid">${optionsHtml}</div>
+                <div class="action-area">
+                    <button class="check-btn" onclick="checkMC(${index})">CHECK</button>
+                </div>
+                <div class="explanation" id="exp-mc-${index}">
+                    <b>Cô Mai An giải thích:</b><br>
+                    - <b>Dịch:</b> ${item.explanation.trans}<br>
+                    - <b>Phân tích đáp án:</b><br>
+                    ${item.explanation.opt.map(o => `&nbsp;&nbsp;+ ${o}`).join('<br>')}<br>
+                    - <b>Tại sao ĐÚNG:</b> ${item.explanation.whyCorrect}<br>
+                    - <b>Tại sao SAI:</b> ${item.explanation.whyWrong}
+                </div>
+            </div>
+        `;
+    });
+
+    // II. Rewrite
+    container.innerHTML += `<div class="section-title">II. Rewrite Sentences</div>`;
+    writeData.forEach((item, index) => {
+        container.innerHTML += `
+            <div class="card" id="write-${index}">
+                <span class="question-text">${item.question}</span>
+                <p style="color:var(--primary); font-weight:700"><i>(${item.hint})</i></p>
+                <input type="text" class="input-box" id="input-write-${index}" placeholder="Nhập câu trả lời của con...">
+                <div class="action-area">
+                    <button class="check-btn" onclick="checkWrite(${index})">CHECK</button>
+                </div>
+                <div class="explanation" id="exp-write-${index}">
+                    <b>Cô Mai An giải thích:</b><br>
+                    - <b>Dịch:</b> ${item.explanation.trans}<br>
+                    - <b>Phân tích:</b> ${item.explanation.analysis}<br>
+                    <b style="color:var(--success)">Đáp án đúng:</b> ${item.correct}
+                </div>
+            </div>
+        `;
+    });
+
+    // IV. Fill
+    container.innerHTML += `<div class="section-title">III. Fill in the blanks</div>`;
+    fillData.forEach((item, index) => {
+        container.innerHTML += `
+            <div class="card" id="fill-${index}">
+                <span class="question-text">${item.question}</span>
+                <input type="text" class="input-box" id="input-fill-${index}" placeholder="Nhập từ còn thiếu...">
+                <div class="action-area">
+                    <button class="check-btn" onclick="checkFill(${index})">CHECK</button>
+                </div>
+                <div class="explanation" id="exp-fill-${index}">
+                    <b>Cô Mai An giải thích:</b><br>
+                    - <b>Dịch:</b> ${item.explanation.trans}<br>
+                    - <b>Phân tích:</b> ${item.explanation.analysis}<br>
+                    <b style="color:var(--success)">Đáp án đúng:</b> ${item.correct}
+                </div>
+            </div>
+        `;
+    });
+}
+
+let selectedOptions = {};
+
+function selectMC(qIndex, optIndex, btn) {
+    const parent = btn.parentElement;
+    Array.from(parent.children).forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedOptions[qIndex] = optIndex;
+}
+
+function checkMC(index) {
+    const card = document.getElementById(`mc-${index}`);
+    const exp = document.getElementById(`exp-mc-${index}`);
+    const selected = selectedOptions[index];
+    const correct = quizData[index].correct;
+
+    if (selected === undefined) {
+        alert("Con ơi, hãy chọn một đáp án đã nhé!");
+        return;
+    }
+
+    const buttons = card.querySelectorAll('.option-btn');
+    buttons.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === correct) btn.classList.add('correct');
+        else if (i === selected) {
+            btn.classList.add('wrong');
+            card.classList.add('shake');
+            document.getElementById('sound-wrong').play();
+        }
+    });
+
+    if (selected === correct) {
+        confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+        document.getElementById('sound-correct').play();
+    }
+    exp.style.display = 'block';
+}
+
+function checkWrite(index) {
+    const input = document.getElementById(`input-write-${index}`);
+    const exp = document.getElementById(`exp-write-${index}`);
+    const userAns = input.value.trim().toLowerCase().replace(/[.,!]/g, "");
+    const correctAns = writeData[index].correct.toLowerCase().replace(/[.,!]/g, "");
+
+    if (userAns === "") { alert("Con chưa nhập câu trả lời!"); return; }
+
+    if (userAns === correctAns) {
+        input.style.borderColor = "var(--success)";
+        confetti();
+        document.getElementById('sound-correct').play();
+    } else {
+        input.style.borderColor = "var(--error)";
+        document.getElementById(`write-${index}`).classList.add('shake');
+        document.getElementById('sound-wrong').play();
+    }
+    exp.style.display = 'block';
+}
+
+function checkFill(index) {
+    const input = document.getElementById(`input-fill-${index}`);
+    const exp = document.getElementById(`exp-fill-${index}`);
+    const userAns = input.value.trim().toLowerCase();
+    const correctAns = fillData[index].correct.toLowerCase();
+
+    if (userAns === "") { alert("Con chưa điền từ!"); return; }
+
+    if (userAns === correctAns) {
+        input.style.borderColor = "var(--success)";
+        confetti();
+        document.getElementById('sound-correct').play();
+    } else {
+        input.style.borderColor = "var(--error)";
+        document.getElementById(`fill-${index}`).classList.add('shake');
+        document.getElementById('sound-wrong').play();
+    }
+    exp.style.display = 'block';
+}
+
+function showResults() {
+    const modal = document.getElementById('resultModal');
+    modal.style.display = 'flex';
+    document.getElementById('resultMsg').innerText = "Con đã hoàn thành bài tập của cô Mai An rồi đấy!";
+}
+
+function closeModal() {
+    document.getElementById('resultModal').style.display = 'none';
+    window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// Chống gian lận thoát Tab
+window.addEventListener('blur', () => {
+    document.title = "⚠️ Đừng bỏ đi mà!";
+});
+window.addEventListener('focus', () => {
+    document.title = "Ms HAI - Participle Phrases Test";
+});
+
+renderQuiz();
+</script>
+</body>
+</html>
